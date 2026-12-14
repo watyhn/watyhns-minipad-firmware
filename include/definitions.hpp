@@ -68,7 +68,7 @@
 
 // Uncomment this line if the sensor readings go up when the key is being pressed down.
 // By default, the firmware is made to handle the readings going down and not up.
-// #define INVERT_SENSOR_READINGS
+#define INVERT_SENSOR_READINGS
 
 // The delay for the debounce on digital keys. This is necessary because the contacts on digital buttons "bounce",
 // meaning instead of a steady HIGH signal you'll get a couple signal changes (e.g. HIGH LOW HIGH LOW HIGH)
@@ -80,7 +80,7 @@
 // and hardware of the device using this firmware has been designed. The A0 constant is 26 in the RP2040 environment.
 // NOTE: By the uint8 datatype, the amount of keys is limited to 255.
 // NOTE: By the RP2040, the amount of analog pins (and therefore keys) is limited o 4.
-#define HE_PIN(index) A0 + HE_KEYS - index - 1
+#define HE_PIN(index) (A0 + HE_KEYS - (index))
 
 // Macro for getting the pin of the specified index of the digital key. The pin order is swapped here, meaning
 // the first digital key is on DIGITAL_KEYS - 1, the second on DIGITAL_KEYS - 2, and so on.
